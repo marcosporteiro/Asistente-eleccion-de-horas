@@ -8,6 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Elección de horas UTU</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"%3E%3Cdefs%3E%3ClinearGradient id="g" x1="0" y1="0" x2="1" y2="1"%3E%3Cstop offset="0" stop-color="#2563eb"/%3E%3Cstop offset="1" stop-color="#06b6d4"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width="512" height="512" rx="112" fill="url%28#g%29"/%3E%3Crect x="236" y="20" width="300" height="300" rx="150" fill="#fff" opacity=".10"/%3E%3Cg fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="116" y="138" width="280" height="250" rx="40"/%3E%3Cpath d="M116 214h280M188 104v64M324 104v64"/%3E%3Cpath d="M196 300l40 38 82-82"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Elección UTU">
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--tx:#111827;--tx2:#374151;--mut:#6b7280;--bd:#e5e7eb;--bd2:#d1d5db;--pri:#2f55d4;--pri-h:#2546b8;--pri2:#eef2ff;--pri3:#c7d2fe;--ok:#15803d;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffbeb;--err:#c0262d;--errbg:#fef2f2;--r:14px;--rs:10px;
 --sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--sh2:0 10px 30px -8px rgba(16,24,40,.25);
@@ -459,6 +464,16 @@ html[data-theme=dark] .seg button.on{background:rgba(255,255,255,.12)}
 .pal,.apc label{border-radius:10px}.apc input[type=color],.apc input[type=color]::-webkit-color-swatch{border-radius:8px}
 .drop .dic{border-radius:12px}
 #toast{border-radius:10px}
+/* UTU / Secundaria */
+.sis{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.sis-l{font-size:13px;font-weight:600;color:var(--mut)}
+.sis .seg{flex:1;min-width:230px;max-width:360px}
+.soon{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:1px 6px;border-radius:6px;background:var(--warnbg);color:var(--warn)}
+.soon-c{text-align:center;padding:32px 22px}
+.soon-c h2{font-size:21px;margin:14px 0 8px}
+.soon-c p{max-width:440px;margin:0 auto 18px;line-height:1.55}
+.soon-i{width:56px;height:56px;margin:0 auto;border-radius:12px;display:grid;place-items:center;background:var(--warnbg);color:var(--warn)}
+.soon-i svg{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -810,10 +825,12 @@ function itemRow(v,{rm=null,tach=false,btn=''}={}){return`<div class="pi ${S.tak
 /* ================= vistas ================= */
 function render(){
  if(!STEPS.some(x=>x.id===S.ui.tab))S.ui.tab=VACS.length?'datos':'pdf';if(!VACS.length)S.ui.tab='pdf';
+ const sec=S.ui.sis==='sec';$('#wz').style.display=sec?'none':'';$('#wnav').style.display=sec?'none':'';$('.logo').textContent=sec?'SEC':'UTU';
+ if(sec){applyTheme();$('#cupoPill').style.display='none';$('#view').className='';$('#view').innerHTML=vSec();save();return}$('#cupoPill').style.display='';
  renderWz();applyTheme();$('#view').className=['vacantes','planes','vivo'].includes(S.ui.tab)?'wide':'';
  const ci=cupoInfo();$('#cupoPill').innerHTML=VACS.length?`<span class="xs-hide">Cupo </span>${fmtH(ci.base)}${ci.ext?'+'+ci.ext:''} h<span class="xs-hide"> · ${S.prof.ronda}ª ronda</span>`:'Empezar';
  const V={pdf:vPdf,datos:vDatos,areas:vAreas,vacantes:vVacantes,planes:vPlanes,vivo:vVivo}[S.ui.tab]||vPdf;
- $('#view').innerHTML=stepHead()+V();
+ $('#view').innerHTML=(S.ui.tab==='pdf'?sisSeg():'')+stepHead()+V();
  if(S.ui.tab==='areas')renderAreaList();
  if(S.ui.tab==='vacantes')renderVList();
  if(S.ui.tab==='vivo')renderVivoRes();
@@ -828,6 +845,8 @@ const STEPS=[{id:'pdf',s:'PDF',t:'Subí el PDF de vacantes',p:'Es el listado ofi
  {id:'vivo',s:'Acto',t:'Día del acto',p:'Anotá lo que se llevan los demás. Te digo qué plan dictar cuando te toque.',h:'escalafon'}];
 function stepIdx(){return Math.max(0,STEPS.findIndex(x=>x.id===S.ui.tab))}
 function stepDone(id){return id==='pdf'?VACS.length>0:id==='datos'?!!(S.meta&&S.meta.datosOk):id==='areas'?S.areas.length>0:id==='vacantes'?S.plans.some(p=>p.ids.length):id==='planes'?S.plans.some(p=>{const e=evalPlan(p.ids);return e.items.length&&!e.errs.length&&e.total>=e.c}):false}
+function sisSeg(){const v=S.ui.sis||'utu';return`<div class="sis"><span class="sis-l">¿Dónde elegís horas?</span><div class="seg" role="tablist"><button role="tab" class="${v==='utu'?'on':''}" data-a="sis" data-v="utu" aria-selected="${v==='utu'}">UTU</button><button role="tab" class="${v==='sec'?'on':''}" data-a="sis" data-v="sec" aria-selected="${v==='sec'}">Secundaria <span class="soon">Pronto</span></button></div></div>`}
+function vSec(){return sisSeg()+`<div class="card soon-c"><div class="soon-i"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h2>Secundaria todavía no está disponible</h2><p class="mut">Por ahora la app funciona solo con el listado de horas vacantes de <b>UTU (DGETP)</b>. Estamos trabajando para sumar la elección de horas de <b>Secundaria (DGES)</b>.</p><button class="btn pri" data-a="sis" data-v="utu">Usar la versión de UTU</button></div>`}
 function stepHead(){const i=stepIdx(),st=STEPS[i];return`<div class="sh1"><div class="pn">Paso ${i+1} de ${STEPS.length}</div><h1>${esc(st.t)}${st.h?hp(st.h):''}</h1><p>${st.p}</p></div>`}
 function renderWz(){const i=stepIdx();
  $('#wz').innerHTML=`<ol>${STEPS.map((st,k)=>`<li class="${k===i?'cur':stepDone(st.id)?'done':''} ${st.id==='vivo'?'acto':''}"><button data-a="tab" data-v="${st.id}" ${k>0&&!VACS.length?'disabled':''} aria-label="Paso ${k+1}: ${st.t}"><span class="dot">${k!==i&&stepDone(st.id)?'✓':k+1}</span>${st.s}</button></li>`).join('')}</ol>`;
@@ -980,6 +999,7 @@ const A={
  theme:()=>{S.ui.theme=isDark()?'light':'dark';applyTheme();save();toast(isDark()?'Modo noche':'Modo día',1400);return'norender'},
  cambiarPdf:()=>{S.ui.cambiarPdf=true},cancelPdf:()=>{S.ui.cambiarPdf=false},
  glos:()=>{openSheet(`<h3>Ayuda y glosario</h3><p class="sm mut">Tocá cada término para ver qué significa. En toda la app, el botón <b>?</b> al lado de un dato explica qué poner.</p><div class="gl">${GLOS.map(k=>`<details><summary>${esc(HELP[k].t)}</summary>${HELP[k].d.split('\n').map(p=>`<p>${esc(p)}</p>`).join('')}${HELP[k].e?`<div class="ej" style="background:var(--bg);border-radius:10px;padding:8px 11px;font-size:13.5px">${esc(HELP[k].e)}</div>`:''}</details>`).join('')}</div><h3 style="margin-top:16px">Cómo usarla</h3><ol class="steps sm"><li><b>Inicio:</b> subí el PDF y completá tus datos.</li><li><b>Áreas:</b> marcá tu área.</li><li><b>Vacantes:</b> mirá los grupos y sumalos a un plan.</li><li><b>Planes:</b> dejá listos los planes A, B y C.</li><li><b>En vivo:</b> el día del acto, tachá lo que se llevan los demás.</li></ol>`);return'norender'},
+ sis:v=>{S.ui.sis=v;window.scrollTo(0,0)},
  ap:()=>{openSheet(apHTML());return'norender'},
  setTheme:v=>{S.ui.theme=v;applyTheme();apRefresh();save();return'norender'},
  setPal:v=>{S.ui.pal=v;applyTheme();apRefresh();save();return'norender'},

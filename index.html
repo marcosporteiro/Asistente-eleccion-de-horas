@@ -292,7 +292,7 @@ background:radial-gradient(60vmax 50vmax at 0% 0%,color-mix(in srgb,var(--o1) 70
 .pill{background:var(--btn);border:1px solid var(--btnbd);color:var(--tx);font-weight:600;font-size:12.5px;border-radius:99px;padding:6px 12px}
 .hbtn{width:38px;height:38px;border-radius:12px;background:var(--btn);border:1px solid var(--btnbd);color:var(--tx2)}
 .hbtn:hover{background:var(--btn-h);color:var(--tx)}
-@media (max-width:420px){.top .logo{display:none}}
+
 @media (max-width:400px){.top{gap:7px;padding-left:12px;padding-right:10px}.hbtn{width:35px;height:35px}.brand-t b{font-size:14.5px}}
 /* pasos */
 .wz{position:sticky;top:var(--top);z-index:4;background:var(--hdr);border-width:0 0 1px;border-bottom-color:var(--bd);padding:10px 10px 8px}
@@ -474,10 +474,17 @@ html[data-theme=dark] .seg button.on{background:rgba(255,255,255,.12)}
 .soon-c p{max-width:440px;margin:0 auto 18px;line-height:1.55}
 .soon-i{width:56px;height:56px;margin:0 auto;border-radius:12px;display:grid;place-items:center;background:var(--warnbg);color:var(--warn)}
 .soon-i svg{width:28px;height:28px}
+/* logo con ícono y etiqueta UTU/Secundaria */
+.logo,html[data-theme=dark] .logo{background:none!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.35);padding:0;overflow:hidden;border-radius:8px;width:34px;height:34px}
+.logo svg{width:100%;height:100%;display:block}
+html[data-theme=dark] .logo{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.brand-t b{display:flex;align-items:center;gap:6px;min-width:0}
+.sisb{font-style:normal;display:inline-block;flex:none;font-size:10.5px;font-weight:700;letter-spacing:.3px;padding:2px 7px;border-radius:6px;background:var(--pri2);color:var(--pri);line-height:1.4}
+@media (max-width:400px){.top .logo{width:30px;height:30px}.brand-t b{font-size:14px}.sisb{font-size:10px;padding:1px 6px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="logo">UTU</div><div class="brand-t"><b>Elección de horas</b><span>Asistente para docentes</span></div></div><button id="cupoPill" class="pill" data-a="tab" data-v="datos" title="Tu cupo"></button><button class="hbtn" data-a="ap" aria-label="Apariencia y colores" title="Apariencia y colores"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.6-9-7.6z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15.2" cy="7.8" r="1.1"/></svg></button><button class="hbtn" data-a="glos" aria-label="Ayuda y glosario" title="Ayuda y glosario"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><path d="M12 17.3v.2"/></svg></button></header>
+<header class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111827"/><stop offset="1" stop-color="#374151"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#lg)"/><path d="M176 112v288M176 278c0-52 34-84 80-84s80 32 80 84v122" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="56"/><circle cx="380" cy="140" r="36" fill="#22d3ee"/></svg></div><div class="brand-t"><b>Elección de horas <em class="sisb" id="sisB">UTU</em></b><span>Asistente para docentes</span></div></div><button id="cupoPill" class="pill" data-a="tab" data-v="datos" title="Tu cupo"></button><button class="hbtn" data-a="ap" aria-label="Apariencia y colores" title="Apariencia y colores"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.5-1.1-.3-.3-.5-.7-.5-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.6-9-7.6z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15.2" cy="7.8" r="1.1"/></svg></button><button class="hbtn" data-a="glos" aria-label="Ayuda y glosario" title="Ayuda y glosario"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><path d="M12 17.3v.2"/></svg></button></header>
 <div class="wz" id="wz"></div>
 <main id="view"></main>
 <nav class="wnav" id="wnav"></nav>
@@ -825,7 +832,7 @@ function itemRow(v,{rm=null,tach=false,btn=''}={}){return`<div class="pi ${S.tak
 /* ================= vistas ================= */
 function render(){
  if(!STEPS.some(x=>x.id===S.ui.tab))S.ui.tab=VACS.length?'datos':'pdf';if(!VACS.length)S.ui.tab='pdf';
- const sec=S.ui.sis==='sec';$('#wz').style.display=sec?'none':'';$('#wnav').style.display=sec?'none':'';$('.logo').textContent=sec?'SEC':'UTU';
+ const sec=S.ui.sis==='sec';$('#wz').style.display=sec?'none':'';$('#wnav').style.display=sec?'none':'';$('#sisB').textContent=sec?'Secundaria':'UTU';
  if(sec){applyTheme();$('#cupoPill').style.display='none';$('#view').className='';$('#view').innerHTML=vSec();save();return}$('#cupoPill').style.display='';
  renderWz();applyTheme();$('#view').className=['vacantes','planes','vivo'].includes(S.ui.tab)?'wide':'';
  const ci=cupoInfo();$('#cupoPill').innerHTML=VACS.length?`<span class="xs-hide">Cupo </span>${fmtH(ci.base)}${ci.ext?'+'+ci.ext:''} h<span class="xs-hide"> · ${S.prof.ronda}ª ronda</span>`:'Empezar';

@@ -17,6 +17,16 @@ Todo funciona sin servidor: los datos quedan solo en tu dispositivo. También se
 ## Estructura
 - `index.html`: la app lista para usar (incluye pdf.js).
 - `fuente/app.html`: código fuente. `python fuente/build.py` genera `index.html`.
-- `fuente/lib/`: pdf.js 3.11.174 (licencia Apache 2.0).
+- `fuente/lib/`: pdf.js 3.11.174.
 
 > No es una herramienta oficial de UTU. Verificá siempre los datos con el acto oficial.
+
+## Licencia
+
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (Atribución-NoComercial-CompartirIgual). Ver [`LICENSE`](LICENSE).
+
+- ✅ Usala, copiala, modificala y compartila gratis, dando crédito.
+- 🚫 No se puede vender ni usar para ganar dinero.
+- 🔁 Si la modificás y la compartís, que sea con esta misma licencia.
+
+Incluye [pdf.js](https://github.com/mozilla/pdf.js) de Mozilla Foundation, bajo la [Licencia Apache 2.0](fuente/lib/LICENSE-pdfjs.txt).

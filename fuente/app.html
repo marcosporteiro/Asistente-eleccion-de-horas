@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<script>(function(){var t='auto';try{t=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).theme||'auto'}catch(e){}var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var p='oceano';try{p=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).pal||'oceano'}catch(e){}document.documentElement.setAttribute('data-pal',p);try{var c=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).palc;if(c)for(var k in c)document.documentElement.style.setProperty(k,c[k])}catch(e){}})()</script>
+<script>(function(){var t='auto';try{t=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).theme||'auto'}catch(e){}var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var p='grafito';try{p=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).pal||'grafito'}catch(e){}document.documentElement.setAttribute('data-pal',p);try{var c=(JSON.parse(localStorage.getItem('utu-eleccion-v2')||'{}').ui||{}).palc;if(c)for(var k in c)document.documentElement.style.setProperty(k,c[k])}catch(e){}})()</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Elección de horas UTU</title>
@@ -565,20 +565,20 @@ const PALS=[{id:'oceano',n:'Océano',p:'#2563eb',a:'#06b6d4',css:1},{id:'aurora'
  {id:'durazno',n:'Durazno',p:'#ea580c',a:'#fb7185'},{id:'oro',n:'Oro',p:'#b45309',a:'#facc15'},{id:'bosque',n:'Bosque',p:'#15803d',a:'#a3e635'},{id:'pizarra',n:'Pizarra',p:'#475569',a:'#94a3b8'}];
 let cpT;const PVARS=['--p','--pd','--a','--o1','--o2','--o3','--on'];
 function lum(h){const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
-function palVars(){const id=S.ui.pal||'oceano';let x=PALS.find(q=>q.id===id);
+function palVars(){const id=S.ui.pal||'grafito';let x=PALS.find(q=>q.id===id);
  if(id==='custom'){const c=S.ui.custom||{};x={p:c.p||'#2563eb',a:c.a||'#06b6d4'}}
  if(!x||x.css)return null;
  const v={'--p':x.p,'--a':x.a,'--pd':`color-mix(in srgb,${x.p} 52%,#fff)`,'--o1':`color-mix(in srgb,${x.p} 55%,#fff)`,'--o2':`color-mix(in srgb,${x.a} 60%,#fff)`,'--o3':`color-mix(in srgb,${x.p} 30%,color-mix(in srgb,${x.a} 40%,#fff))`};
  if(lum(x.p)>.45)v['--on']='#0b1220';return v}
-function apHTML(){const t=S.ui.theme||'auto',p=S.ui.pal||'oceano';
+function apHTML(){const t=S.ui.theme||'auto',p=S.ui.pal||'grafito';
  const seg=[['auto','Automático','<path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9"/>'],['light','Día',SUN.match(/<svg[^>]*>(.*)<\/svg>/)[1]],['dark','Noche',MOON.match(/<svg[^>]*>(.*)<\/svg>/)[1]]];
  return `<h3>Apariencia</h3><p class="sm mut">Se guarda en este dispositivo.</p>
  <div class="ap-l">Modo</div><div class="seg">${seg.map(([v,n,ic])=>`<button class="${t===v?'on':''}" data-a="setTheme" data-v="${v}"><svg class="i" viewBox="0 0 24 24">${ic}</svg>${n}</button>`).join('')}</div>
  <p class="sm mut" style="margin-top:6px">Automático sigue la configuración del teléfono.</p>
  <div class="ap-l">Color</div><div class="pals">${PALS.map(x=>`<button class="pal ${p===x.id?'on':''}" data-a="setPal" data-v="${x.id}" style="--sp:${x.p};--sa:${x.a}"><i></i>${x.n}</button>`).join('')}<button class="pal pal-c ${p==='custom'?'on':''}" data-a="setPal" data-v="custom"><i></i>Personalizado</button></div>
  <div id="apCustom" class="apc" ${p==='custom'?'':'hidden'}><label><input type="color" id="cp1" value="${(S.ui.custom||{}).p||'#2563eb'}"><span><b>Color principal</b><small>Botones y lo destacado</small></span></label><label><input type="color" id="cp2" value="${(S.ui.custom||{}).a||'#06b6d4'}"><span><b>Acento</b><small>Degradados y luces de fondo</small></span></label></div>`}
-function apRefresh(){const el=$('#hlp .sh');if(!el||!el.querySelector('.pals'))return;const t=S.ui.theme||'auto',p=S.ui.pal||'oceano';el.querySelectorAll('[data-a=setTheme]').forEach(b=>b.classList.toggle('on',b.dataset.v===t));el.querySelectorAll('[data-a=setPal]').forEach(b=>b.classList.toggle('on',b.dataset.v===p));const c=el.querySelector('#apCustom');if(c)c.hidden=p!=='custom'}
-function applyTheme(){const d=isDark(),H=document.documentElement;H.setAttribute('data-theme',d?'dark':'light');H.setAttribute('data-pal',S.ui.pal||'oceano');
+function apRefresh(){const el=$('#hlp .sh');if(!el||!el.querySelector('.pals'))return;const t=S.ui.theme||'auto',p=S.ui.pal||'grafito';el.querySelectorAll('[data-a=setTheme]').forEach(b=>b.classList.toggle('on',b.dataset.v===t));el.querySelectorAll('[data-a=setPal]').forEach(b=>b.classList.toggle('on',b.dataset.v===p));const c=el.querySelector('#apCustom');if(c)c.hidden=p!=='custom'}
+function applyTheme(){const d=isDark(),H=document.documentElement;H.setAttribute('data-theme',d?'dark':'light');H.setAttribute('data-pal',S.ui.pal||'grafito');
  PVARS.forEach(k=>H.style.removeProperty(k));const pv=palVars();if(pv)for(const k in pv)H.style.setProperty(k,pv[k]);S.ui.palc=pv||null;const b=$('#themeBtn');if(b){b.innerHTML=d?SUN:MOON;const l=d?'Cambiar a modo día':'Cambiar a modo noche';b.title=l;b.setAttribute('aria-label',l)}
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#07080b':'#f2f4f8'}
 darkQ.addEventListener?.('change',()=>{if((S.ui.theme||'auto')==='auto')applyTheme()});
